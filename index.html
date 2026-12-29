@@ -92,7 +92,7 @@ tr.go{cursor:pointer}tr.go:hover td{background:light-dark(#fff5f6,#2a1a1d)!impor
 .seg.sm button{padding:6px 12px;font-size:13px;min-height:34px}
 .rkb{flex-wrap:wrap;margin-top:18px}.rkb .seg{margin-left:4px}
 tbody tr:nth-child(even) td{background:light-dark(#fafafa,#ffffff08)}
-.card table.tqt th,.card table.tqt td{padding:9px 7px;position:static;box-shadow:none}.tqt td small{font-size:11.5px;color:var(--mut);font-weight:500}.tqt .sl,.tqt td.sl{text-align:left}.tqh{font-size:19px;color:var(--red)}.tqt th:nth-child(2),.tqt td:nth-child(2){text-align:right}
+.card table.tqt th,.card table.tqt td{padding:9px 7px;position:static;box-shadow:none}.lnk.tqmore{margin:10px 0 0;padding:7px 14px;font-size:13.5px}.tqt td small{font-size:11.5px;color:var(--mut);font-weight:500}.tqt .sl,.tqt td.sl{text-align:left}.tqh{font-size:19px;color:var(--red)}.tqt th:nth-child(2),.tqt td:nth-child(2){text-align:right}
 .tqt tr.tqon td{background:light-dark(#fff0f2,#321a1f)!important}
 tr.tqme td{background:light-dark(#ffe9ec,#3a141b)!important;font-weight:700}tr.tqt0 td{background:var(--soft)!important;font-weight:700}
 .dw{position:fixed;inset:0;z-index:100;background:#0007;display:flex;justify-content:flex-end}
@@ -1202,7 +1202,7 @@ $('#dwB').onclick=e=>{const rb=e.target.closest('[data-rk]');if(rb){rkBy=rb.data
 $('#dwF').onclick=()=>{const lv=$('#dwF').dataset.lv,c=$('#dwF').dataset.code;closeDet();(lv==='kv'?pickKV:lv==='nv'?pickNV:pickCN)(c);scrollTo({top:0,behavior:'smooth'})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dw').hidden)closeDet()});
 // ===== THANH TOÀN QUỐC: so sánh 34 tỉnh / thành phố =====
-const TQH='Hồ Chí Minh';let tqC='p1',tqU='t',tqS=null;
+const TQH='Hồ Chí Minh';let tqC='p1',tqU='t',tqS=null,tqX=false;
 const tqK=()=>D.tq[tqC]?tqC:Object.keys(D.tq)[0];
 function tqCalc(k,u){ // u: t = tiền, k = khách hàng / thuê bao
  const c=D.tq[k],K=c.kpi,ce=u==='k',f=x=>{const o={n:x.n||'Toàn quốc',dk:ce?x.dkk:x.dk,lk:ce?x.lkk:x.lk,tn:ce?x.tnk:x.tn},cd=ce?x.cdkk:x.cdk,cl=ce?x.clkk:x.clk;
@@ -1216,10 +1216,10 @@ function tqCalc(k,u){ // u: t = tiền, k = khách hàng / thuê bao
 const tqV=(v,ce)=>ce?f0(v):tyx(v);
 const tqB=b=>b==null?'':b>0?`<span class="up">▲${b}</span>`:b<0?`<span class="dn">▼${-b}</span>`:'<span class="note">=</span>';
 function tqHcm(){
- const M=[['p1','t','N1-N3 bỏ PriN1 · tiền'],['p1','k','N1-N3 bỏ PriN1 · khách hàng'],['p2','t','N1-N3 bỏ N1Pri & UNTC · tiền'],['p2','k','N1-N3 bỏ N1Pri & UNTC · khách hàng'],['ft','k','FTTH N1 · thuê bao']].filter(m=>D.tq[m[0]]);
- const rows=M.map(([k,u,t])=>{const R=tqCalc(k,u),x=R.L.find(y=>y.n===TQH);if(!x)return'';const on=k===tqK()&&u===(k==='ft'?'k':tqU);
+ const M=[['p1','t','N1-N3 bỏ PriN1 · tiền'],['p1','k','N1-N3 bỏ PriN1 · khách hàng'],['p2','t','N1-N3 bỏ N1Pri & UNTC · tiền'],['p2','k','N1-N3 bỏ N1Pri & UNTC · khách hàng'],['ft','k','FTTH N1 · thuê bao']].filter(m=>D.tq[m[0]]),chinh=M.filter(([k,u])=>k==='ft'||k==='p1'&&u==='t'),an=chinh.length?M.length-chinh.length:0; // mặc định chỉ 2 dòng chính
+ const rows=(an&&!tqX?chinh:M).map(([k,u,t])=>{const R=tqCalc(k,u),x=R.L.find(y=>y.n===TQH);if(!x)return'';const on=k===tqK()&&u===(k==='ft'?'k':tqU);
   return `<tr class="go${on?' tqon':''}" data-tqm="${k}:${u}"><td class="sl"><b>${t}</b></td><td><b class="tqh">${x.h}</b><small>/${R.N}</small></td><td>${x.hck?`${x.hck} ${tqB(x.bac)}`:'–'}</td><td><b>${pc(x.r,2)}</b></td><td>${pc(R.T.r,2)}</td><td class="${x.tq>=0?'up':'dn'}">${sgp(x.tq)}</td><td class="${x.dck==null?'':x.dck>=0?'up':'dn'}">${x.dck==null?'–':sgp(x.dck)}</td><td>${x.hd?x.hd+'<small>/'+R.N+'</small>':'–'}</td><td>${x.khn===0?'<span class="tag g">Đạt mốc</span>':x.pt==null?'–':pc(x.pt,0)}</td><td>${x.hn?x.hn+'<small>/'+R.N+'</small>':'–'}</td></tr>`}).join('');
- return `<div class="sec"><h2>TP Hồ Chí Minh so với toàn quốc</h2></div><div class="card"><div class="scroll"><table class="tqt"><thead><tr><th class="sl">Chỉ tiêu</th><th>Hạng</th><th>Hạng cùng kỳ</th><th>Tỷ lệ thu</th><th>Toàn quốc</th><th>So toàn quốc</th><th>± so cùng kỳ</th><th>Hạng ± cùng kỳ</th><th>% TH KH ngày</th><th>Hạng ngày</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+ return `<div class="sec"><h2>TP Hồ Chí Minh so với toàn quốc</h2></div><div class="card"><div class="scroll"><table class="tqt"><thead><tr><th class="sl">Chỉ tiêu</th><th>Hạng</th><th>Hạng cùng kỳ</th><th>Tỷ lệ thu</th><th>Toàn quốc</th><th>So toàn quốc</th><th>± so cùng kỳ</th><th>Hạng ± cùng kỳ</th><th>% TH KH ngày</th><th>Hạng ngày</th></tr></thead><tbody>${rows}</tbody></table></div>${an?`<button type="button" class="lnk sm tqmore" data-tqmore aria-expanded="${tqX}">${tqX?'Thu gọn ▲':`Xem thêm ${an} chỉ tiêu ▼`}</button>`:''}</div>`}
 function tqTable(R,ce){
  const ft=tqK()==='ft',C=[['h','XH'],['n','Tỉnh / TP'],['dk','Đầu kỳ'],['lk','Lũy kế thu'],['r','Tỷ lệ thu'],...(ft?[]:[['dg','Điểm']]),['tq','So toàn quốc'],['can','Cần thu thêm'],['khn','KH ngày '+R.c.kh.pd],['tn','Đã thu ngày'],['ps','% TH KH'],['hn','Hạng ngày'],['ck','Tỷ lệ cùng kỳ'],['dck','± so cùng kỳ'],['hck','Hạng cùng kỳ'],['bac','± bậc']];
  const row=(x,cl)=>`<tr class="${cl}"><td class="rk s1">${x.h||''}</td><td class="nm s2 sl">${esc(x.n)}</td>${C.slice(2).map(([c])=>{const v=x[c];
@@ -1242,6 +1242,7 @@ function tqView(){
  const seg=`<div class="sec"><div class="seg sm">${Object.entries(D.tq).map(([q,c])=>`<button type="button" data-tqc="${q}" aria-pressed="${q===k}">${q==='ft'?'':'N1-N3 · '}${esc(c.label)}</button>`).join('')}</div>${ft?'':`<div class="seg sm">${[['t','Tiền'],['k','Khách hàng']].map(([u,t])=>`<button type="button" data-tqu="${u}" aria-pressed="${u===(ce?'k':'t')}">${t}</button>`).join('')}</div>`}</div>`;
  return tqHcm()+seg+tqTable(R,ce)}
 function tqClick(e){const q=s=>e.target.closest(s),y=scrollY,go=()=>{const b=document.querySelector('.tall'),l=b?b.scrollLeft:0;render();scrollTo({top:y});const n=document.querySelector('.tall');if(n)n.scrollLeft=l;return true};let b;
+ if(q('[data-tqmore]')){tqX=!tqX;return go()}
  if(b=q('[data-tqm]')){[tqC,tqU]=b.dataset.tqm.split(':');return go()}
  if(b=q('[data-tqc]')){tqC=b.dataset.tqc;return go()}
  if(b=q('[data-tqu]')){tqU=b.dataset.tqu;return go()}
